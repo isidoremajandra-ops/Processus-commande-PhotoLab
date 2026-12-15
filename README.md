@@ -1,50 +1,82 @@
-# Photolab Guadeloupe – Refonte de la section « Comment commander en ligne ? »
+# Photolab Guadeloupe
 
-Projet BUT MMI 2 – cours **R3.12 Développement Front et Intégration**.
-Composant web accessible et responsive en HTML5, CSS3 et JavaScript natif (aucun framework, aucune bibliothèque).
+## Présentation du projet
 
-## Objectif
-Reprendre la section des trois étapes du site [photolabguadeloupe.com](https://photolabguadeloupe.com/) (Commander, Payer, Récupérer) et l'améliorer en gardant l'identité graphique : coloré, lumineux, joyeux.
+Ce projet consiste à concevoir et développer un site web pour **Photolab Guadeloupe**, un service spécialisé dans les prestations photographiques et les produits personnalisés.
 
-## Analyse de l'existant (capture d'écran)
-- Bandes horizontales jaune, orange, rose, violet, bleu au-dessus d'un fond bleu cyan.
-- Titres rouges en majuscules, fond blanc lumineux avec transparence et effet « bokeh ».
-- Papillon multicolore, icônes rondes colorées, trois étapes reliées par des flèches.
-- Points faibles : textes blancs très petits sur fond cyan (contraste insuffisant), peu de hiérarchie, aucune interaction.
+L'objectif est de proposer une interface moderne, attractive et facile à utiliser, permettant aux visiteurs de découvrir les services proposés et de comprendre comment effectuer une commande en ligne.
 
-## Les trois améliorations
-1. **Hiérarchie visuelle** : cartes blanches lisibles, titres rouges, numéros 01/02/03, texte foncé sur fond clair.
-2. **Interaction JavaScript** : « En savoir plus » ouvre/ferme un complément d'information (`aria-expanded`, `aria-controls`).
-3. **Responsive** : 3 colonnes alignées avec flèches sur ordinateur, empilement vertical sous 800 px (flèches masquées).
+## Objectifs
 
-## Accessibilité
-- Balises sémantiques : `main`, `section`, `ol`/`li`, titres `h2`/`h3`.
-- Navigation clavier : lien d'évitement, boutons natifs, focus visible.
-- ARIA : `aria-expanded`, `aria-controls`, `aria-hidden` sur les éléments décoratifs.
-- Contrastes : texte foncé sur fond blanc, titres rouges `#d0021b`, orange et vert assombris pour les icônes.
-- `prefers-reduced-motion` : transitions désactivées.
+- Présenter les services et les produits de Photolab Guadeloupe.
+- Faciliter la navigation entre les différentes pages.
+- Proposer une expérience utilisateur simple et intuitive.
+- Améliorer l'accessibilité du site.
+- Adapter l'affichage aux ordinateurs, tablettes et smartphones.
 
-## Structure
+## Fonctionnalités
+
+### Page d'accueil
+- Présentation de Photolab Guadeloupe.
+- Carrousel d'images promotionnelles.
+- Mise en avant des produits et services.
+- Accès aux différentes rubriques du site.
+
+### Page « Comment commander ? »
+- Présentation des différentes étapes de commande.
+- Boutons « En savoir plus » pour afficher des informations complémentaires.
+- Navigation claire pour accompagner les utilisateurs.
+
+### Accessibilité
+- Réglage du contraste.
+- Choix d'une police adaptée.
+- Augmentation de l'espacement du texte.
+- Suppression de la justification du texte.
+- Affichage des descriptions textuelles des images.
+
+### Langues
+- Interface disponible en français et en anglais.
+- Traduction des textes et des descriptions d'images.
+
+## Technologies utilisées
+
+- **HTML5** : structure des pages web.
+- **CSS3** : mise en forme et design.
+- **JavaScript** : interactions et fonctionnalités dynamiques.
+
+## Organisation des fichiers
+
+```text
+photolab-guadeloupe/
+│
+├── accueil.html
+├── commande.html
+├── style.css
+├── main.js
+│
+└── images/
+    ├── promotion-cadre-photo.jpg
+    ├── promotion-tirage-photo.jpg
+    └── promotion-objets-personnalises.jpg
 ```
-photolab-redesign/
-├── index.html
-├── css/style.css
-├── js/main.js
-├── img/
-└── README.md
-```
 
-## Ouvrir le projet dans Visual Studio Code
-1. Décompressez le ZIP, puis **Fichier > Ouvrir le dossier** et choisissez `photolab-redesign`.
-2. Installez l'extension **Live Server** (Ritwick Dey) dans l'onglet Extensions.
-3. Clic droit sur `index.html` > **Open with Live Server** (ou bouton « Go Live » en bas à droite).
-4. La page s'ouvre sur `http://127.0.0.1:5500` et se rafraîchit à chaque enregistrement.
+## Installation et utilisation
 
-Astuce : testez le responsive avec les outils de développement du navigateur (F12, icône mobile).
+1. Télécharger ou cloner le projet.
+2. Ouvrir le dossier du projet.
+3. Vérifier que les fichiers HTML, CSS, JavaScript et le dossier `images` sont bien présents.
+4. Ouvrir le fichier `accueil.html` dans un navigateur web.
+5. Naviguer entre les différentes pages pour découvrir les fonctionnalités.
 
-## Remarques
-- La police Nunito vient de Google Fonts ; hors connexion, Trebuchet MS / Arial prennent le relais.
-- Le papillon et les icônes sont des SVG dessinés pour ce projet (aucun code ni visuel copié du site original).
-- Projet étudiant, non officiel, à but pédagogique.
+## Accessibilité et compatibilité
 
-Auteure : Majandra – BUT MMI, IUT de Saint-Claude (Université des Antilles).
+Le site intègre plusieurs options destinées à améliorer le confort de navigation des utilisateurs.
+
+Il est conçu pour s'adapter aux différents formats d'écran et être consultable depuis les navigateurs web récents.
+
+## Auteur
+
+Projet réalisé dans le cadre d'un travail de conception et de développement web.
+
+**Projet : Photolab Guadeloupe**  
+**Développement : HTML5, CSS3 et JavaScript**
