@@ -1,0 +1,1155 @@
+
+/* ==================================================
+   PHOTOLAB GUADELOUPE
+   CSS COMMUN AUX DEUX PAGES HTML
+================================================== */
+
+/* 1. VARIABLES */
+:root {
+  --jaune: #ffd400;
+  --orange: #ff8a00;
+  --rose: #e6177a;
+  --violet: #7a1c8c;
+  --bleu: #0a4fa8;
+  --cyan: #00a3e0;
+  --rouge: #d0021b;
+
+  --texte: #242424;
+  --gris: #666;
+  --ombre: 0 5px 18px rgba(0, 0, 0, .09);
+  --transition: .3s ease;
+  --police: "Nunito", Arial, sans-serif;
+}
+
+/* 2. BASE GÉNÉRALE */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--texte);
+  background: #fff;
+  font-family: var(--police);
+  line-height: 1.6;
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a, button, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+section {
+  scroll-margin-top: 20px;
+}
+
+/* 3. BARRE MULTICOLORE */
+.top-gradient {
+  height: 7px;
+  background: linear-gradient(
+    90deg,
+    var(--jaune),
+    var(--orange),
+    var(--rose),
+    var(--violet),
+    var(--bleu),
+    var(--cyan)
+  );
+}
+
+/* 4. NAVIGATION */
+.navbar {
+  position: relative;
+  z-index: 10;
+  min-height: 50px;
+  padding: 8px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 15px 23px;
+  background: linear-gradient(
+    90deg,
+    var(--orange),
+    var(--rose),
+    var(--violet)
+  );
+}
+
+.navbar > a {
+  color: #fff;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.navbar a:hover {
+  opacity: .78;
+}
+
+.nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-icons a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+/* 5. CARROUSEL */
+.hero {
+  position: relative;
+  isolation: isolate;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #e9d8c8;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10px;
+  background: url("images/fond-carrousel.jpg") center / cover no-repeat;
+  filter: blur(7px);
+}
+
+.hero-image {
+  position: relative;
+  z-index: 1;
+  width: min(650px, 75%);
+  height: 210px;
+  object-fit: cover;
+  border-radius: 7px;
+  box-shadow: 0 5px 13px #0005;
+}
+
+.slide-control {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  width: 35px;
+  height: 40px;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 5px;
+  background: #0009;
+  color: #fff;
+  font-size: 25px;
+  transition: background var(--transition);
+}
+
+.slide-control:hover {
+  background: var(--rose);
+}
+
+.slide-control.prev {
+  left: 12px;
+}
+
+.slide-control.next {
+  right: 12px;
+}
+
+/* 6. PRÉSENTATION */
+.welcome {
+  padding: 48px 20px;
+  text-align: center;
+  background:
+    linear-gradient(rgba(255,255,255,.86), rgba(255,255,255,.9)),
+    url("images/fond-accueil.jpg") center / cover;
+}
+
+.welcome-inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.logo {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 10px;
+  object-fit: contain;
+}
+
+.welcome h1 {
+  margin-bottom: 15px;
+  color: var(--rouge);
+  font-size: 23px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.welcome .intro {
+  color: var(--violet);
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.welcome p {
+  margin-bottom: 15px;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* 7. INTRODUCTION PAGE COMMANDE */
+main > .intro {
+  padding: 35px 20px 25px;
+  text-align: center;
+  background: #fff;
+}
+
+.butterfly {
+  width: 55px;
+  height: 62px;
+  margin: 0 auto 10px;
+}
+
+main > .intro h2 {
+  margin-bottom: 7px;
+  color: var(--rouge);
+  font-size: 23px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.sous-titre {
+  margin: 0;
+  color: var(--gris);
+  font-size: 13px;
+}
+
+/* 8. ÉTAPES PAGE COMMANDE */
+.etapes {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 25px 75px;
+  color: #fff;
+  background: linear-gradient(
+    120deg,
+    var(--orange),
+    var(--rose),
+    var(--violet),
+    var(--bleu),
+    var(--cyan)
+  );
+}
+
+/* Bandes colorées */
+.bandes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  display: flex;
+}
+
+.bandes i {
+  flex: 1;
+  display: block;
+}
+
+.bandes i:nth-child(1) { background: var(--jaune); }
+.bandes i:nth-child(2) { background: var(--orange); }
+.bandes i:nth-child(3) { background: var(--rose); }
+.bandes i:nth-child(4) { background: var(--violet); }
+.bandes i:nth-child(5) { background: var(--cyan); }
+
+/* Grille des cartes */
+.etapes__liste {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) 50px
+    minmax(0, 1fr) 50px
+    minmax(0, 1fr);
+  align-items: stretch;
+  gap: 12px;
+}
+
+/* Cartes de même hauteur */
+.etape {
+  min-width: 0;
+  height: 100%;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 16px;
+  background: rgba(255,255,255,.12);
+  transition: transform var(--transition), background var(--transition);
+}
+
+.etape:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.2);
+}
+
+/* Icônes */
+.etape__icone {
+  position: relative;
+  flex: 0 0 65px;
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--rose);
+  box-shadow: 0 4px 12px #0002;
+}
+
+.etape__icone svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.etape[data-couleur="rouge"] .etape__icone {
+  color: var(--rose);
+}
+
+.etape[data-couleur="orange"] .etape__icone {
+  color: var(--orange);
+}
+
+.etape[data-couleur="vert"] .etape__icone {
+  color: #77b83c;
+}
+
+/* Numéros */
+.etape__num {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--jaune);
+  color: var(--texte);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+/* Titres et textes */
+.etape h3 {
+  margin: 0 0 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.etape p {
+  max-width: 250px;
+  margin: 0 auto 15px;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Bouton En savoir plus */
+.etape__btn {
+  margin-top: auto;
+  padding: 9px 18px;
+  border: 1px solid #fff;
+  border-radius: 25px;
+  background: transparent;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 900;
+  transition: background var(--transition), color var(--transition);
+}
+
+.etape__btn:hover,
+.etape__btn[aria-expanded="true"] {
+  background: #fff;
+  color: var(--violet);
+}
+
+/* Informations dépliables */
+.etape__plus {
+  display: none;
+  width: 100%;
+  max-width: 260px;
+  margin: 15px auto 0;
+  padding: 15px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--texte);
+  text-align: center;
+  box-shadow: 0 4px 12px #0002;
+}
+
+.etape__plus.est-ouvert {
+  display: block;
+  animation: apparition .3s ease;
+}
+
+.etape__plus p {
+  margin: 0;
+  color: var(--texte);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Flèches */
+.etape__fleche {
+  padding-top: 55px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.etape__fleche svg {
+  width: 100%;
+  max-width: 60px;
+  height: 20px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Vague blanche */
+.vague {
+  position: absolute;
+  bottom: -35px;
+  left: -5%;
+  width: 110%;
+  height: 55px;
+  border-radius: 50% 50% 0 0;
+  background: #fff;
+}
+
+/* 9. ÉTAPES DE COMMANDE - ACCUEIL */
+.steps {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 25px 75px;
+  color: #fff;
+  background: linear-gradient(
+    120deg,
+    var(--orange),
+    var(--rose),
+    var(--violet),
+    var(--bleu),
+    var(--cyan)
+  );
+}
+
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(
+    90deg,
+    var(--jaune),
+    var(--orange),
+    var(--rose),
+    var(--violet),
+    var(--bleu),
+    var(--cyan)
+  );
+}
+
+/* Trois cartes de même taille */
+.steps-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+  gap: 25px;
+}
+
+.step {
+  min-width: 0;
+  min-height: 280px;
+  height: 100%;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 16px;
+  background: rgba(255,255,255,.13);
+  transition: transform var(--transition), background var(--transition);
+}
+
+.step:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,.22);
+}
+
+.step-icon {
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--rose);
+  font-size: 30px;
+  box-shadow: 0 4px 12px #0002;
+}
+
+.step h2 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.step p {
+  max-width: 250px;
+  margin: 0 auto;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* 10. ARTICLES À LA UNE */
+.featured {
+  padding: 45px 20px 65px;
+  text-align: center;
+  background: #fff;
+}
+
+.featured h2 {
+  margin-bottom: 30px;
+  color: var(--rouge);
+  font-size: 23px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.products {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+.product-card {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--ombre);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--orange);
+}
+
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+
+.product-card h3 {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* 11. APPEL À L'ACTION */
+.cta {
+  padding: 45px 20px 55px;
+  text-align: center;
+  background: #f8f8fa;
+}
+
+.cta h2 {
+  margin-bottom: 12px;
+  color: var(--rouge);
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.cta p {
+  max-width: 550px;
+  margin: 0 auto 20px;
+  color: var(--gris);
+  font-size: 13px;
+}
+
+.cta__lien {
+  display: inline-block;
+  padding: 11px 23px;
+  border-radius: 25px;
+  background: linear-gradient(
+    90deg,
+    var(--orange),
+    var(--rose),
+    var(--violet)
+  );
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 900;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.cta__lien:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ombre);
+}
+
+/* 12. ACCESSIBILITÉ : NAVIGATION */
+.access-btn,
+.language-select {
+  padding: 7px 10px;
+  border: 1px solid #fff;
+  border-radius: 5px;
+  background: #fff;
+  color: #7a1c8c;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.access-btn:hover,
+.language-select:hover {
+  background: #fff0f6;
+}
+
+/* 13. PANNEAU ACCESSIBILITÉ */
+.access-panel {
+  position: fixed;
+  top: 65px;
+  right: 20px;
+  z-index: 99999;
+  width: min(950px, calc(100% - 40px));
+  max-height: calc(100vh - 85px);
+  overflow-y: auto;
+  padding: 18px 24px 24px;
+  background: #fff;
+  color: #101b2d;
+  border: 3px solid #101b2d;
+  border-radius: 3px;
+  box-shadow: 0 5px 25px rgba(0,0,0,.25);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Le panneau reste masqué tant qu'il n'est pas ouvert */
+.access-panel[hidden] {
+  display: none !important;
+}
+
+.access-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.access-header h2 {
+  margin: 0;
+  color: #101b2d;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.access-close {
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: #8797ae;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.access-close:hover {
+  color: var(--rose);
+}
+
+/* Grille des paramètres */
+.access-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.access-option {
+  min-width: 0;
+  min-height: 120px;
+  margin: 0;
+  padding: 18px;
+  border: 0;
+  border-left: 11px solid #cbd9e6;
+  background: #e3ebf2;
+}
+
+.access-option legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 0;
+  color: #101b2d;
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.access-option label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 12px 0 0;
+  color: #101b2d;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.access-option input[type="radio"] {
+  width: 25px;
+  height: 25px;
+  margin: 0;
+  accent-color: #354e75;
+  cursor: pointer;
+}
+
+.access-option input[type="radio"]:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 3px;
+}
+
+/* 14. RÉGLAGES D'ACCESSIBILITÉ */
+
+/* Contraste renforcé */
+body.access-contrast-strong {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+body.access-contrast-strong main,
+body.access-contrast-strong main section,
+body.access-contrast-strong main article {
+  background: #000 !important;
+  color: #fff !important;
+  border-color: #fff !important;
+}
+
+body.access-contrast-strong main h1,
+body.access-contrast-strong main h2,
+body.access-contrast-strong main h3,
+body.access-contrast-strong main p,
+body.access-contrast-strong main a {
+  color: #fff !important;
+}
+
+body.access-contrast-strong .step-icon,
+body.access-contrast-strong .etape__icone {
+  background: #000 !important;
+  color: #ffeb00 !important;
+  border: 2px solid #ffeb00;
+}
+
+body.access-contrast-strong .product-card {
+  background: #000 !important;
+  border: 2px solid #fff !important;
+}
+
+body.access-contrast-strong .product-card h3 {
+  color: #ffeb00 !important;
+}
+
+/* Contraste inversé */
+body.access-contrast-inverse {
+  background: #111 !important;
+  color: #fff !important;
+}
+
+body.access-contrast-inverse main,
+body.access-contrast-inverse main section,
+body.access-contrast-inverse main article {
+  background: #111 !important;
+  color: #fff !important;
+  border-color: #fff !important;
+}
+
+body.access-contrast-inverse main h1,
+body.access-contrast-inverse main h2,
+body.access-contrast-inverse main h3,
+body.access-contrast-inverse main p,
+body.access-contrast-inverse main a {
+  color: #fff !important;
+}
+
+body.access-contrast-inverse .step-icon,
+body.access-contrast-inverse .etape__icone {
+  background: #111 !important;
+  color: #ffcf40 !important;
+  border: 2px solid #ffcf40;
+}
+
+/* Police adaptée */
+body.access-font-adapted,
+body.access-font-adapted main,
+body.access-font-adapted main * {
+  font-family: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif !important;
+  letter-spacing: .04em;
+}
+
+/* Interlignage augmenté */
+body.access-spacing-increased main p,
+body.access-spacing-increased main li {
+  line-height: 2.2 !important;
+}
+
+/* Justification supprimée */
+body.access-justify-removed main p {
+  text-align: left !important;
+}
+
+/* Remplacement des images par leur description */
+.image-alt-text {
+  display: none;
+  min-height: 65px;
+  padding: 15px;
+  margin: 8px 0;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--violet);
+  border-radius: 6px;
+  background: #f1eafa;
+  color: #27203a;
+  font-weight: 700;
+  text-align: center;
+}
+
+body.access-images-text main img {
+  display: none !important;
+}
+
+body.access-images-text main .image-alt-text {
+  display: flex;
+}
+
+/* 15. ACCESSIBILITÉ CLAVIER */
+.skip {
+  position: absolute;
+  top: -60px;
+  left: 10px;
+  z-index: 20;
+  padding: 10px 15px;
+  background: var(--texte);
+  color: #fff;
+  text-decoration: none;
+}
+
+.skip:focus {
+  top: 10px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--jaune);
+  outline-offset: 4px;
+}
+
+/* 16. TABLETTES */
+@media (max-width: 850px) {
+  .navbar {
+    gap: 12px;
+  }
+
+  .etapes__liste {
+    grid-template-columns:
+      minmax(0, 1fr) 25px
+      minmax(0, 1fr) 25px
+      minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .etape {
+    padding: 20px 10px;
+  }
+
+  .etape h3 {
+    font-size: 12px;
+  }
+
+  .etape p {
+    font-size: 11px;
+  }
+
+  .steps-inner {
+    gap: 18px;
+  }
+
+  .step {
+    padding: 25px 15px;
+  }
+
+  .products {
+    gap: 15px;
+  }
+}
+
+/* 17. MOBILES */
+@media (max-width: 600px) {
+  .navbar {
+    justify-content: center;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .navbar > a {
+    font-size: 8px;
+  }
+
+  .hero {
+    height: 195px;
+  }
+
+  .hero-image {
+    width: 78%;
+    height: 145px;
+  }
+
+  .slide-control {
+    width: 29px;
+    height: 35px;
+  }
+
+  .welcome {
+    padding: 35px 18px;
+  }
+
+  .welcome h1 {
+    font-size: 19px;
+  }
+
+  .welcome p {
+    font-size: 12px;
+  }
+
+  main > .intro {
+    padding: 30px 15px 22px;
+  }
+
+  main > .intro h2 {
+    font-size: 19px;
+  }
+
+  .sous-titre {
+    font-size: 12px;
+  }
+
+  .etapes,
+  .steps {
+    padding: 45px 18px 60px;
+  }
+
+  /* Cartes de la page commande */
+  .etapes__liste {
+    max-width: 380px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .etape {
+    min-height: 280px;
+    padding: 25px 20px;
+  }
+
+  .etape__fleche {
+    display: none;
+  }
+
+  .etape h3 {
+    font-size: 14px;
+  }
+
+  .etape p {
+    font-size: 12px;
+  }
+
+  /* Cartes de la page d'accueil */
+  .steps-inner {
+    max-width: 380px;
+    grid-template-columns: 1fr;
+    grid-auto-rows: 280px;
+    gap: 20px;
+  }
+
+  .step {
+    min-height: 280px;
+    height: 280px;
+  }
+
+  .featured {
+    padding: 35px 18px 50px;
+  }
+
+  .featured h2 {
+    font-size: 19px;
+  }
+
+  .products {
+    max-width: 340px;
+    grid-template-columns: 1fr;
+  }
+
+  .product-card img {
+    height: 170px;
+  }
+
+  .cta {
+    padding: 35px 18px;
+  }
+
+  /* Panneau accessibilité sur mobile */
+  .access-panel {
+    top: 10px;
+    right: 10px;
+    width: calc(100% - 20px);
+    max-height: 90vh;
+    padding: 15px;
+  }
+
+  .access-header h2 {
+    font-size: 20px;
+  }
+
+  .access-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .access-option {
+    min-height: auto;
+    padding: 15px;
+  }
+
+  .access-option legend {
+    font-size: 19px;
+  }
+
+  .access-option label {
+    font-size: 13px;
+  }
+
+  .access-btn,
+  .language-select {
+    font-size: 10px;
+  }
+}
+
+/* 18. PETITS TÉLÉPHONES */
+@media (max-width: 360px) {
+  .navbar {
+    gap: 7px;
+  }
+
+  .navbar > a {
+    font-size: 7px;
+  }
+
+  .welcome h1 {
+    font-size: 17px;
+  }
+
+  .etape h3 {
+    font-size: 12px;
+  }
+}
+
+/* 19. RÉDUCTION DES ANIMATIONS */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

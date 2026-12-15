@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Photolab Guadeloupe : impression photo, objets personnalisés et souvenirs.">
+
+  <title>Photolab Guadeloupe – Accueil</title>
+
+  <!-- Police Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="top-gradient"></div>
+
+  <!-- NAVIGATION -->
+  <nav class="navbar"
+       aria-label="Navigation principale"
+       data-fr-aria-label="Navigation principale"
+       data-en-aria-label="Main navigation">
+
+    <a href="#accueil" data-fr="Accueil" data-en="Home">Accueil</a>
+
+    <a href="#presentation"
+       data-fr="Présentation"
+       data-en="About us">Présentation</a>
+
+    <a href="#compte"
+       data-fr="Mon compte"
+       data-en="My account">Mon compte</a>
+
+    <a href="#boutique"
+       data-fr="Tirage"
+       data-en="Prints">Tirage</a>
+
+    <a href="#prix"
+       data-fr="Prix"
+       data-en="Prices">Prix</a>
+
+    <a href="#contact"
+       data-fr="Contact"
+       data-en="Contact">Contact</a>
+
+    <div class="nav-icons">
+      <a href="#compte"
+         aria-label="Mon compte"
+         data-fr-aria-label="Mon compte"
+         data-en-aria-label="My account">♟</a>
+
+      <a href="#panier"
+         aria-label="Panier"
+         data-fr-aria-label="Panier"
+         data-en-aria-label="Shopping cart">🛒</a>
+    </div>
+
+    <!-- BOUTON ACCESSIBILITÉ -->
+    <button
+      class="access-btn"
+      id="accessBtn"
+      type="button"
+      aria-expanded="false"
+      aria-controls="accessPanel">
+
+      ♿ <span data-fr="Accessibilité" data-en="Accessibility">Accessibilité</span>
+    </button>
+
+    <!-- TRADUCTION -->
+    <select
+      class="language-select"
+      id="languageSelect"
+      aria-label="Choisir la langue"
+      data-fr-aria-label="Choisir la langue"
+      data-en-aria-label="Choose language">
+
+      <option value="fr">🇫🇷 Français</option>
+      <option value="en">🇬🇧 English</option>
+    </select>
+
+  </nav>
+
+  <!-- PANNEAU ACCESSIBILITÉ -->
+  <section
+    class="access-panel"
+    id="accessPanel"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="accessTitle"
+    hidden>
+
+    <div class="access-header">
+
+      <h2 id="accessTitle"
+          data-fr="Paramètres d’accessibilité"
+          data-en="Accessibility settings">
+        Paramètres d’accessibilité
+      </h2>
+
+      <button
+        type="button"
+        id="closeAccess"
+        class="access-close"
+        aria-label="Fermer les paramètres"
+        data-fr-aria-label="Fermer les paramètres"
+        data-en-aria-label="Close settings">
+        ×
+      </button>
+
+    </div>
+
+    <div class="access-grid">
+
+      <!-- CONTRASTES -->
+      <fieldset class="access-option">
+        <legend data-fr="Contrastes" data-en="Contrast">Contrastes</legend>
+
+        <label>
+          <input type="radio" name="contrast" value="default" checked>
+          <span data-fr="Défaut" data-en="Default">Défaut</span>
+        </label>
+
+        <label>
+          <input type="radio" name="contrast" value="strong">
+          <span data-fr="Renforcer" data-en="Increase">Renforcer</span>
+        </label>
+
+        <label>
+          <input type="radio" name="contrast" value="inverse">
+          <span data-fr="Inverser" data-en="Invert">Inverser</span>
+        </label>
+      </fieldset>
+
+      <!-- POLICE DYSLEXIE -->
+      <fieldset class="access-option">
+        <legend data-fr="Police (dyslexie)" data-en="Dyslexia-friendly font">
+          Police (dyslexie)
+        </legend>
+
+        <label>
+          <input type="radio" name="font" value="default" checked>
+          <span data-fr="Défaut" data-en="Default">Défaut</span>
+        </label>
+
+        <label>
+          <input type="radio" name="font" value="adapted">
+          <span data-fr="Adapter" data-en="Adapt">Adapter</span>
+        </label>
+      </fieldset>
+
+      <!-- INTERLIGNAGE -->
+      <fieldset class="access-option">
+        <legend data-fr="Interlignage" data-en="Line spacing">Interlignage</legend>
+
+        <label>
+          <input type="radio" name="spacing" value="default" checked>
+          <span data-fr="Défaut" data-en="Default">Défaut</span>
+        </label>
+
+        <label>
+          <input type="radio" name="spacing" value="increased">
+          <span data-fr="Augmenter" data-en="Increase">Augmenter</span>
+        </label>
+      </fieldset>
+
+      <!-- JUSTIFICATION -->
+      <fieldset class="access-option">
+        <legend data-fr="Justification" data-en="Text alignment">Justification</legend>
+
+        <label>
+          <input type="radio" name="justify" value="default" checked>
+          <span data-fr="Défaut" data-en="Default">Défaut</span>
+        </label>
+
+        <label>
+          <input type="radio" name="justify" value="removed">
+          <span data-fr="Supprimer" data-en="Remove">Supprimer</span>
+        </label>
+      </fieldset>
+
+      <!-- IMAGES -->
+      <fieldset class="access-option">
+        <legend data-fr="Images" data-en="Images">Images</legend>
+
+        <label>
+          <input type="radio" name="images" value="default" checked>
+          <span data-fr="Défaut" data-en="Default">Défaut</span>
+        </label>
+
+        <label>
+          <input type="radio" name="images" value="text">
+          <span data-fr="Remplacer par du texte" data-en="Replace with text">
+            Remplacer par du texte
+          </span>
+        </label>
+      </fieldset>
+
+    </div>
+  </section>
+
+  <!-- CARROUSEL -->
+  <header class="hero"
+          id="accueil"
+          aria-label="Offres à la une"
+          data-fr-aria-label="Offres à la une"
+          data-en-aria-label="Featured offers">
+
+    <button
+      class="slide-control prev"
+      type="button"
+      aria-label="Image précédente"
+      data-fr-aria-label="Image précédente"
+      data-en-aria-label="Previous image">
+      ‹
+    </button>
+
+    <img
+      class="hero-image"
+      id="heroImage"
+      src="images/promotion-cadre-photo.jpg"
+      alt="Offre cadre photo numérique Photolab"
+      data-fr-alt="Offre cadre photo numérique Photolab"
+      data-en-alt="Photolab digital photo frame offer">
+
+    <button
+      class="slide-control next"
+      type="button"
+      aria-label="Image suivante"
+      data-fr-aria-label="Image suivante"
+      data-en-aria-label="Next image">
+      ›
+    </button>
+
+  </header>
+
+  <main>
+
+    <!-- PRÉSENTATION -->
+    <section class="welcome" id="presentation">
+
+      <div class="welcome-inner">
+
+        <img
+          class="logo"
+          src="images/logo-photolab.png"
+          alt="Logo Photolab"
+          data-fr-alt="Logo Photolab"
+          data-en-alt="Photolab logo">
+
+        <h1 data-fr="Bienvenue chez Photolab"
+            data-en="Welcome to Photolab">
+          Bienvenue chez Photolab
+        </h1>
+
+        <p class="intro"
+           data-fr="Photolab, c'est le site incontournable pour donner vie à vos souvenirs en Guadeloupe."
+           data-en="Photolab is the ideal website to bring your memories to life in Guadeloupe.">
+          Photolab, c'est le site incontournable pour donner vie à vos souvenirs en Guadeloupe.
+        </p>
+
+        <p
+          data-fr="Spécialiste de l'impression photo de qualité, Photolab vous accompagne à chaque étape : du cliché à la création d'objets uniques, personnalisés selon vos envies. Grâce à une expertise locale et un matériel haut de gamme, nous transformons vos images en livres photo, tirages grand format, objets déco ou cadeaux personnalisés, avec soin et rapidité."
+          data-en="As a specialist in high-quality photo printing, Photolab supports you every step of the way: from your photographs to the creation of unique objects, personalised to your taste. Thanks to local expertise and high-quality equipment, we turn your images into photo books, large-format prints, decorative items and personalised gifts, with care and speed.">
+          Spécialiste de l'impression photo de qualité, Photolab vous accompagne à chaque étape :
+          du cliché à la création d'objets uniques, personnalisés selon vos envies. Grâce à une
+          expertise locale et un matériel haut de gamme, nous transformons vos images en livres
+          photo, tirages grand format, objets déco ou cadeaux personnalisés, avec soin et rapidité.
+        </p>
+
+        <p
+          data-fr="Que vous soyez un particulier souhaitant immortaliser un moment familial ou une entreprise cherchant à booster sa visibilité avec des supports imprimés sur mesure, Photolab allie créativité et professionnalisme. Parcourez notre e-shop, choisissez votre format, téléchargez vos visuels et laissez-nous faire le reste : impression rapide, finitions impeccables et satisfaction garantie."
+          data-en="Whether you are an individual wishing to preserve a family moment or a business looking to increase its visibility with custom printed materials, Photolab combines creativity and professionalism. Browse our online shop, choose your format, upload your images and let us take care of the rest: fast printing, impeccable finishes and guaranteed satisfaction.">
+          Que vous soyez un particulier souhaitant immortaliser un moment familial ou une entreprise
+          cherchant à booster sa visibilité avec des supports imprimés sur mesure, Photolab allie
+          créativité et professionnalisme. Parcourez notre e-shop, choisissez votre format,
+          téléchargez vos visuels et laissez-nous faire le reste : impression rapide, finitions
+          impeccables et satisfaction garantie.
+        </p>
+
+        <p
+          data-fr="Optez pour Photolab et redonnez vie à vos plus beaux souvenirs. Impressions de qualité supérieure, service client attentif et savoir-faire local font de nous le partenaire idéal pour vos projets photo et objets personnalisés en Guadeloupe."
+          data-en="Choose Photolab and bring your most beautiful memories back to life. High-quality prints, attentive customer service and local expertise make us the ideal partner for your photo projects and personalised items in Guadeloupe.">
+          Optez pour Photolab et redonnez vie à vos plus beaux souvenirs. Impressions de qualité
+          supérieure, service client attentif et savoir-faire local font de nous le partenaire idéal
+          pour vos projets photo et objets personnalisés en Guadeloupe.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ÉTAPES DE COMMANDE -->
+    <section class="steps"
+             aria-label="Comment commander"
+             data-fr-aria-label="Comment commander"
+             data-en-aria-label="How to order">
+
+      <div class="steps-inner">
+
+        <article class="step">
+
+          <div class="step-icon" aria-hidden="true">🛒</div>
+
+          <h2 data-fr="Commandez en ligne"
+              data-en="Order online">
+            Commandez en ligne
+          </h2>
+
+          <p
+            data-fr="Choisissez vos produits, personnalisez-les selon vos envies et validez votre panier en quelques clics."
+            data-en="Choose your products, personalise them to your liking and confirm your basket in just a few clicks.">
+            Choisissez vos produits, personnalisez-les selon vos envies
+            et validez votre panier en quelques clics.
+          </p>
+
+        </article>
+
+        <article class="step">
+
+          <div class="step-icon" aria-hidden="true">✏️</div>
+
+          <h2 data-fr="Payez en ligne"
+              data-en="Pay online">
+            Payez en ligne
+          </h2>
+
+          <p
+            data-fr="Payez en toute sécurité : notre espace de paiement sécurisé prend en charge les principales cartes bancaires."
+            data-en="Pay securely: our secure payment area accepts all major bank cards.">
+            Payez en toute sécurité : notre espace de paiement sécurisé
+            prend en charge les principales cartes bancaires.
+          </p>
+
+        </article>
+
+        <article class="step">
+
+          <div class="step-icon" aria-hidden="true">◎</div>
+
+          <h2 data-fr="Récupérez en magasin"
+              data-en="Collect in store">
+            Récupérez en magasin
+          </h2>
+
+          <p
+            data-fr="Une fois votre commande prête, venez la récupérer dans l'un de nos magasins. C'est pratique et rapide !"
+            data-en="Once your order is ready, come and collect it from one of our stores. It's easy and convenient!">
+            Une fois votre commande prête, venez la récupérer dans l'un
+            de nos magasins. C'est pratique et rapide !
+          </p>
+
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ARTICLES À LA UNE -->
+    <section class="featured" id="boutique">
+
+      <h2 data-fr="Nos articles vedette"
+          data-en="Our featured products">
+        Nos articles vedette
+      </h2>
+
+      <div class="products">
+
+        <article class="product-card">
+
+          <img
+            src="images/article-1.jpg"
+            alt="Exemples de tirages photo"
+            data-fr-alt="Exemples de tirages photo"
+            data-en-alt="Examples of photo prints">
+
+          <h3 data-fr="Nos tirages photo"
+              data-en="Our photo prints">
+            Nos tirages photo
+          </h3>
+
+        </article>
+
+        <article class="product-card">
+
+          <img
+            src="images/article-2.jpg"
+            alt="Exemples d'objets personnalisés"
+            data-fr-alt="Exemples d'objets personnalisés"
+            data-en-alt="Examples of personalised products">
+
+          <h3 data-fr="Nos objets personnalisés"
+              data-en="Our personalised products">
+            Nos objets personnalisés
+          </h3>
+
+        </article>
+
+        <article class="product-card">
+
+          <img
+            src="images/article-3.jpg"
+            alt="Exemples de cadres photo"
+            data-fr-alt="Exemples de cadres photo"
+            data-en-alt="Examples of photo frames">
+
+          <h3 data-fr="Nos cadres photo"
+              data-en="Our photo frames">
+            Nos cadres photo
+          </h3>
+
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JAVASCRIPT EXTERNE -->
+  <script src="main.js" defer></script>
+
+</body>
+</html>
